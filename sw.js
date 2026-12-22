@@ -618,7 +618,20 @@ var ASSETS = [
   "./snd/rooster.mp3?v=2026-12-21.51",
   "./snd/sheep.mp3?v=2026-12-21.51",
   "./snd/squirrel.mp3?v=2026-12-21.51"
-];
+,
+  "./img/apple-touch-icon.png",
+  "./img/favicon-32.png",
+  "./img/icon-192.png",
+  "./img/icon-512.png",
+  "./img/icon-maskable-512.png",
+  "./img/shape-circle.svg",
+  "./img/shape-diamond.svg",
+  "./img/shape-heart.svg",
+  "./img/shape-oval.svg",
+  "./img/shape-rectangle.svg",
+  "./img/shape-square.svg",
+  "./img/shape-star.svg",
+  "./img/shape-triangle.svg"];
 
 self.addEventListener("install", function(e){
   self.skipWaiting();
@@ -676,7 +689,7 @@ self.addEventListener("fetch", function(e){
     return;
   }
   e.respondWith(
-    caches.match(req).then(function(hit){
+    caches.match(req, {ignoreSearch:true}).then(function(hit){
       if(hit) return hit;
       return fetch(req).then(function(res){
         if(res && res.status === 200 && res.type === "basic"){
